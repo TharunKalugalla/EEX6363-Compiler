@@ -1,0 +1,9 @@
+Program @1:1
+  Class name=C @1:9
+    AttrDecl name=a @3:30
+    FuncDef name=f @13:1
+      Type name=void @5:42
+      Block @7:5
+        LocalDecl name=t @7:20
+        Call name=write @9:11
+          Var name=x @9:13

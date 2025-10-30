@@ -1,0 +1,2 @@
+9:11 error: call to undeclared function 'write'
+9:13 error: undeclared variable 'x'

@@ -1,0 +1,4 @@
+Scope level 0
+  class C @1:9
+  attr a @3:30
+  func f arity=0 @13:1

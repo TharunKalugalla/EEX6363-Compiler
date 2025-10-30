@@ -1,0 +1,63 @@
+prog ⇒ { classOrImplOrFunc }*
+ClassOrImplOrFuncList ⇒ { classOrImplOrFunc }*
+classOrImplOrFunc ⇒ classDecl
+classDecl ⇒ class id [[ isa id { , id } ]] { { visibility memberDecl } } ;
+opt-isa ⇒ ε
+member ⇒ visibility memberDecl
+visibility ⇒ public
+memberDecl ⇒ func member
+funcHead ⇒ func id ( fParams ) => returnType
+fParams ⇒ id : type { arraySize } { , id : type { arraySize } }
+type ⇒ integer | float | id
+type ⇒ integer | float | id
+returnType ⇒ void
+funcMemberTail ⇒ ;
+classOrImplOrFunc ⇒ implDef
+implDef ⇒ implement id { { funcDef } }
+impl-members ⇒ funcDef
+funcDef ⇒ funcHead funcBody
+funcHead ⇒ func id ( fParams ) => returnType
+fParams ⇒ id : type { arraySize } { , id : type { arraySize } }
+type ⇒ integer | float | id
+type ⇒ integer | float | id
+returnType ⇒ void
+funcBody ⇒ { { varDeclOrStmt } }
+varDeclOrStmt ⇒ statement
+statement ⇒ while ( relExpr ) statBlock ;
+relExpr ⇒ arithExpr ( relOp arithExpr )?
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+statBlock ⇒ { { statement } }
+statement ⇒ write ( expr ) ;  |  write expr ;
+expr ⇒ relExpr
+relExpr ⇒ arithExpr ( relOp arithExpr )?
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+varDeclOrStmt ⇒ statement
+statement ⇒ if ( relExpr ) then statBlock else statBlock ;
+relExpr ⇒ arithExpr ( relOp arithExpr )?
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+statBlock ⇒ { { statement } }
+statement ⇒ write ( expr ) ;  |  write expr ;
+expr ⇒ relExpr
+relExpr ⇒ arithExpr ( relOp arithExpr )?
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
+statBlock ⇒ { { statement } }
+statement ⇒ write ( expr ) ;  |  write expr ;
+expr ⇒ relExpr
+relExpr ⇒ arithExpr ( relOp arithExpr )?
+arithExpr ⇒ term { ( + | - | or ) term }
+term ⇒ factor { ( * | / | and ) factor }
+factor ⇒ variable | functionCall | intLit | floatLit | ( arithExpr ) | not factor | sign factor
